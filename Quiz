@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AK Astrology TV – Practice Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --card-bg: #0b1020;
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.15);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --success: #4ade80;
+      --border-soft: #1f2937;
+      --accent-strong: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 14px 0 4px;
+      font-size: 1.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #111827 0, #020617 65%);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      padding: 16px 18px 18px;
+      box-shadow: 0 22px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    label {
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.15);
+    }
+
+    .level-options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .level-pill {
+      flex: 1;
+      min-width: 90px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid #1f2937;
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .level-pill input {
+      accent-color: var(--accent);
+    }
+
+    .level-pill span.level-name {
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, box-shadow 0.08s ease,
+        background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #111827;
+      box-shadow: 0 10px 18px rgba(234, 179, 8, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 15px 28px rgba(234, 179, 8, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      border: 1px solid #374151;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(31, 41, 55, 0.95);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .stat-chip {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1f2937;
+      color: var(--text-muted);
+    }
+
+    .stat-chip strong {
+      color: var(--accent-strong);
+    }
+
+    /* Quiz area */
+
+    #quiz-container {
+      margin-top: 4px;
+      max-height: 70vh;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .question-card {
+      border-radius: 14px;
+      border: 1px solid #111827;
+      background: radial-gradient(circle at top left, #020617 0, #020617 60%);
+      padding: 10px 12px 10px;
+      margin-bottom: 10px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .question-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .question-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .option {
+      font-size: 0.82rem;
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1px solid #111827;
+      background: rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .option input {
+      accent-color: var(--accent);
+    }
+
+    .option.correct {
+      border-color: rgba(74, 222, 128, 0.8);
+      background: rgba(22, 163, 74, 0.08);
+    }
+
+    .option.incorrect {
+      border-color: rgba(248, 113, 113, 0.8);
+      background: rgba(185, 28, 28, 0.08);
+    }
+
+    .explanation {
+      font-size: 0.76rem;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-actions .left {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Results */
+
+    #result-container {
+      margin-top: 10px;
+    }
+
+    .result-summary {
+      border-radius: 14px;
+      border: 1px solid #1f2937;
+      background: rgba(15, 23, 42, 0.95);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .score-pill strong {
+      font-size: 1.05rem;
+      color: var(--accent-strong);
+    }
+
+    .score-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .score-tag.good {
+      background: rgba(22, 163, 74, 0.18);
+      color: var(--success);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+    }
+
+    .score-tag.ok {
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      border: 1px solid rgba(96, 165, 250, 0.5);
+    }
+
+    .score-tag.poor {
+      background: rgba(185, 28, 28, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+    }
+
+    .result-message {
+      margin-top: 2px;
+      font-size: 0.85rem;
+    }
+
+    .result-message strong {
+      color: var(--accent-strong);
+    }
+
+    .result-meta {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #111827;
+      border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand-pill">
+      <div class="brand-logo">AK</div>
+      <div>
+        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted);">
+          Astrology Learning Studio
+        </div>
+        <div style="font-size: 0.9rem; font-weight: 600;">
+          AK Astrology TV – Practice Portal
+        </div>
+      </div>
+    </div>
+    <h1>Jyotisha Quiz Console</h1>
+    <p class="subtitle">
+      Guided practice in Vedic astrology for <strong>Beginners</strong>,
+      <strong>Advanced</strong> and <strong>Professional</strong> students.
+    </p>
+  </header>
+
+  <div class="layout">
+    <!-- Left panel: Setup & Results -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          Student Setup
+          <span class="badge">Step 1</span>
+        </div>
+      </div>
+      <form id="start-form">
+        <div style="margin-bottom: 10px;">
+          <label for="student-name">Student name</label>
+          <input type="text" id="student-name" placeholder="Enter your name" required />
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <label>Choose level</label>
+          <div class="level-options">
+            <label class="level-pill">
+              <input type="radio" name="level" value="beginner" />
+              <span class="level-name">Beginner</span>
+              <span class="muted">Basics</span>
+            </label>
+            <label class="level-pill">
+              <input type="radio" name="level" value="advanced" />
+              <span class="level-name">Advanced</span>
+              <span class="muted">Applied</span>
+            </label>
+            <label class="level-pill">
+              <input type="radio" name="level" value="professional" />
+              <span class="level-name">Professional</span>
+              <span class="muted">Research</span>
+            </label>
+          </div>
+          <p class="note">
+            Each quiz pulls a random set of questions from the
+            level-wise question bank so every attempt feels fresh.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 6px;">
+          <label for="question-count">Questions per quiz</label>
+          <select id="question-count">
+            <option value="10">10 questions (quick warm-up)</option>
+            <option value="20" selected>20 questions (standard)</option>
+            <option value="30">30 questions (deep practice)</option>
+          </select>
+          <p class="note">
+            The internal bank is designed to grow beyond 500 questions;
+            the quiz randomly samples from that pool.
+          </p>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">
+            Start Quiz
+            <span aria-hidden="true">⮞</span>
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-secondary btn-sm">
+            Clear & Reset
+          </button>
+        </div>
+        <div id="form-error" class="error" style="display:none;"></div>
+      </form>
+
+      <div class="stat-row" id="session-info" style="display:none;">
+        <div class="stat-chip">
+          Student: <strong id="info-name"></strong>
+        </div>
+        <div class="stat-chip">
+          Level: <strong id="info-level"></strong>
+        </div>
+        <div class="stat-chip">
+          Attempt: <strong id="info-attempt"></strong>
+        </div>
+      </div>
+
+      <div id="result-container"></div>
+    </section>
+
+    <!-- Right panel: Quiz -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          Quiz Panel
+          <span class="badge">Step 2</span>
+        </div>
+        <div class="hint" id="quiz-status-hint">
+          Configure on the left and click “Start Quiz” to begin.
+        </div>
+      </div>
+
+      <div id="quiz-container">
+        <!-- Questions will render here -->
+      </div>
+
+      <div class="footer-actions">
+        <div class="left">
+          <span id="question-count-label" class="muted">No quiz loaded.</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="submit-btn" class="btn btn-primary" disabled>
+            Submit Quiz
+          </button>
+          <button type="button" id="retake-btn" class="btn btn-secondary btn-sm" disabled>
+            New Set (Same Level)
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  /************************************************************
+   * Question Bank
+   *
+   * NOTE FOR YOU (AK Astrology TV):
+   * --------------------------------
+   * The structure below is ready to hold 500+ questions.
+   * For this first version, ~60 questions are provided
+   * across Beginner / Advanced / Professional.
+   * You can keep appending new question objects.
+   ************************************************************/
+
+  const QUESTIONS = [
+    /* =======================
+     * BEGINNER LEVEL (Basics)
+     * ======================= */
+    {
+      level: "beginner",
+      question:
+        "In Vedic astrology, which planet is considered the karaka (significator) for intelligence and communication?",
+      options: ["Mars (Kuja)", "Mercury (Budha)", "Venus (Shukra)", "Saturn (Shani)"],
+      answer: 1,
+      explanation: "Mercury (Budha) governs intellect, learning, speech and communication."
+    },
+    {
+      level: "beginner",
+      question: "How many signs (Rāśis) are there in the Vedic zodiac?",
+      options: ["9", "12", "27", "30"],
+      answer: 1,
+      explanation: "There are 12 signs from Meṣa (Aries) to Mīna (Pisces)."
+    },
+    {
+      level: "beginner",
+      question: "Which house in a horoscope primarily represents marriage and partnerships?",
+      options: ["4th house", "5th house", "7th house", "10th house"],
+      answer: 2,
+      explanation: "The 7th house signifies spouse, partnerships and long-term agreements."
+    },
+    {
+      level: "beginner",
+      question: "Which Graha is the natural significator (kāraka) for father in most traditional Parasari usage?",
+      options: ["Sun (Sūrya)", "Moon (Chandra)", "Jupiter (Guru)", "Mars (Kuja)"],
+      answer: 0,
+      explanation: "Sun generally signifies father, authority, soul and vitality."
+    },
+    {
+      level: "beginner",
+      question: "The 4th house in a birth chart primarily signifies which of the following?",
+      options: ["Profession and status", "Mother, home and inner peace", "Siblings and courage", "Foreign residence"],
+      answer: 1,
+      explanation: "4th house rules mother, home, property and emotional contentment."
+    },
+    {
+      level: "beginner",
+      question: "Which sign is ruled by Mars (Kuja)?",
+      options: ["Mesha (Aries)", "Vrishabha (Taurus)", "Mithuna (Gemini)", "Karka (Cancer)"],
+      answer: 0,
+      explanation: "Mars rules Mesha (Aries) and Vrischika (Scorpio)."
+    },
+    {
+      level: "beginner",
+      question: "How many Nakshatras are normally used in standard Vimshottari dasha calculations?",
+      options: ["12", "24", "27", "36"],
+      answer: 2,
+      explanation: "Vimshottari dasha uses the standard 27 Nakshatras from Ashwini to Revati."
+    },
+    {
+      level: "beginner",
+      question: "Which of the following is a water sign?",
+      options: ["Mesha (Aries)", "Simha (Leo)", "Vrischika (Scorpio)", "Kanya (Virgo)"],
+      answer: 2,
+      explanation: "Karka (Cancer), Vrischika (Scorpio) and Meena (Pisces) are water signs."
+    },
+    {
+      level: "beginner",
+      question: "In Vedic astrology, which graha is considered a natural benefic?",
+      options: ["Mars", "Saturn", "Jupiter", "Rahu"],
+      answer: 2,
+      explanation: "Jupiter, Venus, waxing Moon and well-placed Mercury are natural benefics."
+    },
+    {
+      level: "beginner",
+      question: "Which house primarily represents career, profession and public status?",
+      options: ["3rd house", "6th house", "9th house", "10th house"],
+      answer: 3,
+      explanation: "The 10th house is the karma sthana indicating profession and status."
+    },
+    {
+      level: "beginner",
+      question: "Which sign is symbolised by the 'Twins' and is an air sign?",
+      options: ["Mithuna (Gemini)", "Tula (Libra)", "Kumbha (Aquarius)", "Kanya (Virgo)"],
+      answer: 0,
+      explanation: "Mithuna (Gemini) is the sign of the Twins and belongs to the air element."
+    },
+    {
+      level: "beginner",
+      question: "Which planet represents discipline, delays, and hard-earned growth?",
+      options: ["Jupiter", "Saturn", "Venus", "Moon"],
+      answer: 1,
+      explanation: "Saturn (Shani) gives results slowly, through discipline, responsibility and effort."
+    },
+    {
+      level: "beginner",
+      question: "The 5th house is primarily associated with which of the following?",
+      options: ["Health and enemies", "Children, creativity and mantra", "Marriage", "Gains and elder siblings"],
+      answer: 1,
+      explanation: "5th house represents children, creativity, purva-punya and mantra shakti."
+    },
+    {
+      level: "beginner",
+      question: "Which sign is ruled by the Moon?",
+      options: ["Karka (Cancer)", "Simha (Leo)", "Vrishabha (Taurus)", "Meena (Pisces)"],
+      answer: 0,
+      explanation: "The Moon rules Karka (Cancer)."
+    },
+    {
+      level: "beginner",
+      question: "Rahu and Ketu are astronomically:",
+      options: [
+        "Physical planets like Mars and Venus",
+        "Comets",
+        "Shadowy nodes where the Moon’s orbit crosses the ecliptic",
+        "Distant stars"
+      ],
+      answer: 2,
+      explanation:
+        "Rahu and Ketu are mathematical points representing the lunar nodes, not physical planets."
+    },
+    {
+      level: "beginner",
+      question: "Which house shows debts, diseases and daily work/service?",
+      options: ["2nd house", "6th house", "8th house", "12th house"],
+      answer: 1,
+      explanation: "The 6th house indicates debts, disease, service, enemies and daily work."
+    },
+    {
+      level: "beginner",
+      question: "Which Nakshatra starts the standard sequence used in most charts?",
+      options: ["Krittika", "Ashwini", "Rohini", "Pushya"],
+      answer: 1,
+      explanation: "Ashwini is traditionally taken as the first Nakshatra in many modern lists."
+    },
+    {
+      level: "beginner",
+      question: "The 2nd house in a chart primarily relates to:",
+      options: ["Siblings", "Spouse", "Wealth, speech and family", "Boss and status"],
+      answer: 2,
+      explanation: "2nd house is dhana bhava and also relates to speech and family."
+    },
+    {
+      level: "beginner",
+      question: "Which graha is the natural significator of marriage and romantic relationships?",
+      options: ["Mercury", "Moon", "Venus", "Ketu"],
+      answer: 2,
+      explanation: "Venus (Shukra) is the karaka for relationships, sensuality and spouse (especially for men)."
+    },
+    {
+      level: "beginner",
+      question: "Which sign is a fixed (sthira) sign?",
+      options: ["Mesha (Aries)", "Vrishabha (Taurus)", "Mithuna (Gemini)", "Kanya (Virgo)"],
+      answer: 1,
+      explanation: "The fixed signs are Vrishabha, Simha, Vrischika and Kumbha."
+    },
+    {
+      level: "beginner",
+      question: "Jupiter is exalted in which sign according to the classical texts?",
+      options: ["Karka (Cancer)", "Kanya (Virgo)", "Makara (Capricorn)", "Simha (Leo)"],
+      answer: 0,
+      explanation: "Jupiter’s exaltation sign is Karka (Cancer)."
+    },
+    {
+      level: "beginner",
+      question: "Which house is commonly referred to as the 'house of loss, liberation and foreign lands'?",
+      options: ["4th", "8th", "9th", "12th"],
+      answer: 3,
+      explanation: "The 12th house relates to losses, bed pleasures, moksha and distant places."
+    },
+    {
+      level: "beginner",
+      question: "In Vimshottari dasha, the total dasha cycle is how many years?",
+      options: ["60 years", "90 years", "108 years", "120 years"],
+      answer: 3,
+      explanation: "Vimshottari literally means 120; the total cycle is 120 years."
+    },
+    {
+      level: "beginner",
+      question: "Which graha governs courage, siblings and short travels as a natural karaka?",
+      options: ["Sun", "Mars", "Mercury", "Saturn"],
+      answer: 1,
+      explanation: "Mars signifies courage, energy and younger siblings."
+    },
+    {
+      level: "beginner",
+      question: "The term 'Lagna' refers to:",
+      options: [
+        "The position of the Moon",
+        "The position of the Sun",
+        "The ascendant or rising sign at birth",
+        "The position of Jupiter"
+      ],
+      answer: 2,
+      explanation: "Lagna is the sign rising on the eastern horizon at the time of birth."
+    },
+    {
+      level: "beginner",
+      question: "Which sign is dual (dvisvabhāva) and belongs to the water element?",
+      options: ["Kanya (Virgo)", "Mithuna (Gemini)", "Dhanu (Sagittarius)", "Meena (Pisces)"],
+      answer: 3,
+      explanation: "Meena (Pisces) is a dual water sign."
+    },
+    {
+      level: "beginner",
+      question: "Which graha is the natural karaka for knowledge, wisdom and counsellors?",
+      options: ["Venus", "Jupiter", "Mars", "Rahu"],
+      answer: 1,
+      explanation: "Jupiter (Guru) is the karaka of wisdom, teachers and dharma."
+    },
+    {
+      level: "beginner",
+      question: "The 9th house primarily signifies:",
+      options: ["Enemies and debts", "Children and creativity", "Religion, guru and fortune", "Foreign travel only"],
+      answer: 2,
+      explanation: "9th house is dharma sthana: guru, higher learning, fortune and dharma."
+    },
+    {
+      level: "beginner",
+      question: "Which house is often checked for longevity along with Lagna?",
+      options: ["2nd house", "3rd house", "8th house", "11th house"],
+      answer: 2,
+      explanation: "8th house is ayush sthana, associated with longevity and transformations."
+    },
+    {
+      level: "beginner",
+      question: "Which of the following is a fire sign?",
+      options: ["Vrishabha (Taurus)", "Mithuna (Gemini)", "Simha (Leo)", "Kanya (Virgo)"],
+      answer: 2,
+      explanation: "Fire signs: Mesha, Simha, Dhanu."
+    },
+
+    /* =========================
+     * ADVANCED LEVEL (Applied)
+     * ========================= */
+    {
+      level: "advanced",
+      question: "In Vedic astrology, which divisional chart (varga) is primarily used for marriage analysis?",
+      options: ["Navamsha (D9)", "Dasamsha (D10)", "Saptamsha (D7)", "Trimshamsha (D30)"],
+      answer: 0,
+      explanation: "Navamsha (D9) is key for dharma of marriage and overall strength."
+    },
+    {
+      level: "advanced",
+      question: "The Dasamsha (D10) chart is mainly used to analyse:",
+      options: ["Children", "Career and professional success", "Siblings", "Parents"],
+      answer: 1,
+      explanation: "D10 is the varga dedicated to profession, karma and status."
+    },
+    {
+      level: "advanced",
+      question:
+        "In Parashari astrology, which planet’s Mahadasha is not present in the standard 120-year Vimshottari cycle?",
+      options: ["Sun", "Mars", "Rahu", "There is a dasha for each of the 9 classical planets"],
+      answer: 3,
+      explanation: "All 9 grahas (including Rahu and Ketu) have Mahadashas in Vimshottari."
+    },
+    {
+      level: "advanced",
+      question:
+        "In Vimshottari dasha, which Nakshatra’s lord starts the dasha sequence at birth?",
+      options: [
+        "The lord of the Moon’s Nakshatra at birth",
+        "The lord of the Ascendant",
+        "The lord of the Sun’s sign",
+        "Always Ketu"
+      ],
+      answer: 0,
+      explanation:
+        "The Moon’s Nakshatra at birth determines the starting Mahadasha in Vimshottari."
+    },
+    {
+      level: "advanced",
+      question: "Saturn’s full special aspect (drishti) falls on which houses from its position?",
+      options: ["4th and 8th only", "3rd, 7th and 10th", "4th, 7th and 10th", "3rd, 6th and 11th"],
+      answer: 1,
+      explanation: "Saturn aspects 3rd, 7th and 10th houses fully."
+    },
+    {
+      level: "advanced",
+      question: "Jupiter’s special aspects fall on which houses from its placement?",
+      options: ["4th and 8th only", "5th and 9th only", "5th, 7th and 9th", "3rd, 7th and 10th"],
+      answer: 2,
+      explanation: "Jupiter aspects 5th, 7th and 9th houses."
+    },
+    {
+      level: "advanced",
+      question: "Mars has full special aspects on which houses from its position?",
+      options: ["4th and 8th", "4th, 7th and 8th", "3rd and 10th", "5th and 9th"],
+      answer: 0,
+      explanation: "Mars aspects 4th, 7th and 8th; but its special aspects are on 4th and 8th, in addition to 7th."
+    },
+    {
+      level: "advanced",
+      question: "A malefic planet placed in the 3rd, 6th or 11th from Lagna is generally considered:",
+      options: ["Always harmful", "Neutral", "Functionally benefic (upachaya)", "Irrelevant"],
+      answer: 2,
+      explanation: "Upachaya houses (3, 6, 10, 11) can handle malefics well and grow over time."
+    },
+    {
+      level: "advanced",
+      question: "Which of the following is NOT an upachaya house?",
+      options: ["3rd", "6th", "10th", "5th"],
+      answer: 3,
+      explanation: "Upachayas are 3, 6, 10, 11. The 5th is a trikona, not an upachaya."
+    },
+    {
+      level: "advanced",
+      question: "In Parashari system, which house is considered maraka (death-inflicting) for the Lagna?",
+      options: ["2nd and 7th houses", "6th and 8th houses", "8th and 12th houses", "3rd and 11th houses"],
+      answer: 0,
+      explanation:
+        "For Lagna, 2nd and 7th houses are maraka sthanas as they are 12th from the 3rd and 8th respectively."
+    },
+    {
+      level: "advanced",
+      question: "If a planet is exalted in a sign, the sign opposite to it is called the planet’s:",
+      options: ["Own sign", "Moolatrikona sign", "Debilitation sign", "Detriment sign"],
+      answer: 2,
+      explanation:
+        "Debilitation sign is 180° opposite the exaltation sign for that planet in classical Parashari."
+    },
+    {
+      level: "advanced",
+      question: "Mercury is debilitated in which sign?",
+      options: ["Kanya (Virgo)", "Meena (Pisces)", "Karka (Cancer)", "Makara (Capricorn)"],
+      answer: 1,
+      explanation: "Mercury’s debilitation sign is Meena (Pisces)."
+    },
+    {
+      level: "advanced",
+      question: "Venus is considered exalted in which sign?",
+      options: ["Kanya (Virgo)", "Meena (Pisces)", "Vrishabha (Taurus)", "Tula (Libra)"],
+      answer: 1,
+      explanation: "Venus exalts in Meena (Pisces) and is debilitated in Kanya (Virgo)."
+    },
+    {
+      level: "advanced",
+      question: "Which house is primarily connected with higher learning, pilgrimage and blessings of the guru?",
+      options: ["3rd house", "5th house", "9th house", "11th house"],
+      answer: 2,
+      explanation: "The 9th house covers dharma, guru, higher learning and pilgrimage."
+    },
+    {
+      level: "advanced",
+      question: "The term 'functional benefic' for a Lagna depends mainly on:",
+      options: [
+        "The planet’s natural benefic/malefic nature only",
+        "The houses owned by the planet for that specific Lagna",
+        "Its Nakshatra",
+        "Its degree of exaltation"
+      ],
+      answer: 1,
+      explanation:
+        "Functional beneficence is based on house rulership, which changes with a different Lagna."
+    },
+    {
+      level: "advanced",
+      question: "For a Cancer (Karka) Lagna, which planet becomes a strong yogakaraka?",
+      options: ["Mars", "Venus", "Mercury", "Saturn"],
+      answer: 0,
+      explanation: "Mars owns 5th and 10th houses for Cancer Lagna and becomes yogakaraka."
+    },
+    {
+      level: "advanced",
+      question: "The Arudha Lagna (AL) is primarily used to understand:",
+      options: [
+        "Physical body only",
+        "The karmic debt of past lives",
+        "How the world perceives the native (image/projection)",
+        "Longevity only"
+      ],
+      answer: 2,
+      explanation: "Arudha Lagna shows the image or reflection of the self in the eyes of the world."
+    },
+    {
+      level: "advanced",
+      question: "Which divisional chart (varga) is especially important for understanding children and progeny?",
+      options: ["Navamsha (D9)", "Saptamsha (D7)", "Dasamsha (D10)", "Dwadasamsha (D12)"],
+      answer: 1,
+      explanation: "Saptamsha (D7) focuses on children and fertility."
+    },
+    {
+      level: "advanced",
+      question:
+        "In matching horoscopes for marriage, which of the following is a classical factor to be considered?",
+      options: ["Only Rashi", "Only Lagna", "Guna Milan (Ashtakoota), Doshas and Navamsha", "Only Nakshatra lord"],
+      answer: 2,
+      explanation:
+        "Traditional matching looks at Guna Milan, doshas like Kuja dosha, strength of D9 etc."
+    },
+    {
+      level: "advanced",
+      question: "The 8th house from the Moon is often associated with:",
+      options: ["Comforts", "Longevity and emotional shocks", "Children", "Income"],
+      answer: 1,
+      explanation:
+        "From Chandra Lagna, the 8th shows emotional vulnerability, sudden events and longevity."
+    },
+
+    /* ============================
+     * PROFESSIONAL LEVEL (Deeper)
+     * ============================ */
+    {
+      level: "professional",
+      question:
+        "According to Parashara, which rasi dasha is particularly important for timing material success and status?",
+      options: ["Drig Dasha", "Narayana Dasha", "Kalachakra Dasha", "Sthira Dasha"],
+      answer: 1,
+      explanation:
+        "Narayana Dasha is a versatile rasi dasha often used for material achievements and events."
+    },
+    {
+      level: "professional",
+      question:
+        "In Arudha calculations, if the Arudha of a house falls in the same house or the 7th from it, Parashara advises to:",
+      options: [
+        "Leave it as it is",
+        "Reject the Arudha altogether",
+        "Move it to the 10th from that house",
+        "Move it to the 9th from that house"
+      ],
+      answer: 2,
+      explanation:
+        "If Arudha falls in the same or 7th house, it is shifted to the 10th from that house."
+    },
+    {
+      level: "professional",
+      question:
+        "Which classical concept describes planetary 'intervention' or 'obstruction' by sign-based influences and is crucial in Jaimini as well as in Parashari?",
+      options: ["Avasthas", "Argala", "Sthira Karakas", "Sade Sati"],
+      answer: 1,
+      explanation:
+        "Argala refers to interventions created by planets/signs placed in certain houses from a reference point."
+    },
+    {
+      level: "professional",
+      question:
+        "In Sudarshana Chakra Dasha, the chart is rotated over which three reference points?",
+      options: [
+        "Lagna, Sun and Jupiter",
+        "Lagna, Moon and Sun",
+        "Moon, Sun and Rahu",
+        "Lagna, 7th and 10th houses"
+      ],
+      answer: 1,
+      explanation:
+        "Sudarshana Chakra uses three wheels: Surya Chakra, Chandra Chakra and Lagna Chakra."
+    },
+    {
+      level: "professional",
+      question:
+        "The term 'Shoola Dasha' in Parashari is specifically used for analysing which topic?",
+      options: ["Marriage", "Wealth gains", "Longevity and death", "Foreign travel"],
+      answer: 2,
+      explanation: "Shoola and Niryaana Shoola Dashas are related to lifespan and death analysis."
+    },
+    {
+      level: "professional",
+      question: "In advanced practice, the D30 (Trimshamsha) chart is used mainly to study:",
+      options: ["Spiritual evolution", "Siblings", "Evils, misfortunes and sufferings", "Career promotions"],
+      answer: 2,
+      explanation: "D30 reveals the subtle pattern of suffering, misfortunes and inherited trouble."
+    },
+    {
+      level: "professional",
+      question:
+        "In Kalachakra Dasha, the dasha pattern is primarily based on which parameter?",
+      options: ["Moon sign only", "Moon Nakshatra and its pada", "Ascendant", "Sun sign"],
+      answer: 1,
+      explanation:
+        "Kalachakra Dasha is a Nakshatra-based conditional dasha depending on the Moon’s Nakshatra and pada."
+    },
+    {
+      level: "professional",
+      question:
+        "Which of the following best describes functional malefics for a given Lagna?",
+      options: [
+        "Planets ruling trines (1,5,9)",
+        "Planets ruling kendras (1,4,7,10) only",
+        "Planets ruling dusthanas (6,8,12) and maraka houses (2,7)",
+        "All natural malefics"
+      ],
+      answer: 2,
+      explanation:
+        "Functional malefics are determined by house ownership of 6, 8, 12 and maraka houses."
+    },
+    {
+      level: "professional",
+      question:
+        "In serious predictive work, Parashara emphasizes the combined use of which three reference lagnas?",
+      options: [
+        "Lagna, Navamsha Lagna, Dasamsha Lagna",
+        "Lagna, Chandra Lagna and Surya Lagna",
+        "Lagna, Arudha Lagna and Karakamsa Lagna",
+        "Lagna, Ghati Lagna and Hora Lagna"
+      ],
+      answer: 1,
+      explanation:
+        "Lagna, Chandra Lagna and Surya Lagna together form an important triad for judgement."
+    },
+    {
+      level: "professional",
+      question:
+        "In matching, Kuja (Manglik) Dosha is primarily checked from which reference points?",
+      options: [
+        "Only Lagna",
+        "Lagna and Moon",
+        "Lagna, Moon and Venus (and sometimes Navamsha Lagna)",
+        "Only Navamsha chart"
+      ],
+      answer: 2,
+      explanation:
+        "Traditional practice checks Kuja Dosha from Lagna, Moon, Venus and Navamsha Lagna for balance."
+    }
+  ];
+
+  /************************************************************
+   * Core Quiz Logic
+   ************************************************************/
+
+  const form = document.getElementById("start-form");
+  const nameInput = document.getElementById("student-name");
+  const levelInputs = Array.from(document.querySelectorAll('input[name="level"]'));
+  const questionCountSelect = document.getElementById("question-count");
+  const formError = document.getElementById("form-error");
+
+  const quizContainer = document.getElementById("quiz-container");
+  const submitBtn = document.getElementById("submit-btn");
+  const retakeBtn = document.getElementById("retake-btn");
+  const clearBtn = document.getElementById("clear-btn");
+  const quizStatusHint = document.getElementById("quiz-status-hint");
+  const questionCountLabel = document.getElementById("question-count-label");
+
+  const resultContainer = document.getElementById("result-container");
+
+  const sessionInfo = document.getElementById("session-info");
+  const infoName = document.getElementById("info-name");
+  const infoLevel = document.getElementById("info-level");
+  const infoAttempt = document.getElementById("info-attempt");
+
+  let currentQuiz = [];
+  let currentLevel = null;
+  let currentStudentName = "";
+  let attemptCount = 0;
+
+  function shuffle(array) {
+    const arr = array.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function getSelectedLevel() {
+    const checked = levelInputs.find((el) => el.checked);
+    return checked ? checked.value : null;
+  }
+
+  function filterQuestionsByLevel(level) {
+    return QUESTIONS.filter((q) => q.level === level);
+  }
+
+  function createQuiz(level, desiredCount) {
+    const bank = filterQuestionsByLevel(level);
+    if (bank.length === 0) return [];
+
+    const count = Math.min(desiredCount, bank.length);
+    const shuffled = shuffle(bank);
+    return shuffled.slice(0, count);
+  }
+
+  function renderQuiz() {
+    if (!currentQuiz.length) {
+      quizContainer.innerHTML = "<p class='muted'>No questions available for this level yet.</p>";
+      submitBtn.disabled = true;
+      return;
+    }
+
+    const html = currentQuiz
+      .map((q, idx) => {
+        const qNumber = idx + 1;
+        const name = `q-${idx}`;
+        const optionsHtml = q.options
+          .map(
+            (opt, optIndex) => `
+          <label class="option" data-idx="${optIndex}">
+            <input type="radio" name="${name}" value="${optIndex}" />
+            <span>${opt}</span>
+          </label>
+        `
+          )
+          .join("");
+
+        return `
+        <div class="question-card" data-qindex="${idx}">
+          <div class="question-header">
+            <div class="question-title">
+              ${qNumber}. ${q.question}
+            </div>
+            <div class="question-meta">
+              ${currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1)} · ${q.options.length} options
+            </div>
+          </div>
+          <div class="options">
+            ${optionsHtml}
+          </div>
+          <div class="explanation" style="display:none;"></div>
+        </div>
+      `;
+      })
+      .join("");
+
+    quizContainer.innerHTML = html;
+    submitBtn.disabled = false;
+    questionCountLabel.textContent = `${currentQuiz.length} questions loaded. Answer all and click “Submit Quiz”.`;
+  }
+
+  function evaluateQuiz() {
+    if (!currentQuiz.length) return;
+
+    let correct = 0;
+    let attempted = 0;
+
+    currentQuiz.forEach((q, idx) => {
+      const name = `q-${idx}`;
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const card = document.querySelector(`.question-card[data-qindex="${idx}"]`);
+      const optionLabels = card.querySelectorAll(".option");
+      const explEl = card.querySelector(".explanation");
+
+      // Reset styles
+      optionLabels.forEach((label) => {
+        label.classList.remove("correct", "incorrect");
+      });
+
+      if (selected) {
+        attempted++;
+        const chosenIndex = parseInt(selected.value, 10);
+        if (chosenIndex === q.answer) {
+          correct++;
+          optionLabels[chosenIndex].classList.add("correct");
+        } else {
+          optionLabels[chosenIndex].classList.add("incorrect");
+          optionLabels[q.answer].classList.add("correct");
+        }
+      } else {
+        // No selection: just highlight correct
+        optionLabels[q.answer].classList.add("correct");
+      }
+
+      if (q.explanation) {
+        explEl.style.display = "block";
+        explEl.textContent = "Explanation: " + q.explanation;
+      }
+    });
+
+    const total = currentQuiz.length;
+    const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
+    showResult(percentage, correct, total, attempted);
+  }
+
+  function getFeedbackTag(percentage) {
+    if (percentage < 50) return { text: "Needs more practice", type: "poor" };
+    if (percentage < 80) return { text: "Going fine – keep practising", type: "ok" };
+    return { text: "Excellent – doing very well", type: "good" };
+  }
+
+  function showResult(percentage, correct, total, attempted) {
+    const feedback = getFeedbackTag(percentage);
+
+    let message;
+    if (percentage < 50) {
+      message =
+        "Your score is below 50%. You need more structured practice on fundamentals. Please revise the basics thoroughly.";
+    } else if (percentage < 80) {
+      message =
+        "You are on the right path. Strengthen your weak areas and increase repetition through more quiz attempts.";
+    } else {
+      message =
+        "You are performing at a strong level. Continue refining subtle concepts and focus on application and chart analysis.";
+    }
+
+    const resultHtml = `
+      <div class="result-summary">
+        <div class="score-pill">
+          <strong>${percentage}%</strong>
+          <span>(${correct} / ${total} correct)</span>
+          <span class="score-tag ${feedback.type}">${feedback.text}</span>
+        </div>
+        <div class="result-message">
+          <strong>${currentStudentName || "Student"}</strong>, ${message}
+        </div>
+        <div class="result-meta">
+          <div>Level attempted: <strong>${
+            currentLevel ? currentLevel.toUpperCase() : "-"
+          }</strong> · Attempt <strong>${attemptCount}</strong></div>
+          <div>Questions attempted: <strong>${attempted}</strong> out of <strong>${total}</strong>.</div>
+          <div class="muted" style="margin-top:4px;">
+            Guidance: &lt;50% = needs more practice · 50–79% = going fine · ≥80% = doing very well.
+          </div>
+        </div>
+      </div>
+    `;
+
+    resultContainer.innerHTML = resultHtml;
+  }
+
+  function startNewQuiz(sameLevel = false) {
+    formError.style.display = "none";
+
+    const name = nameInput.value.trim();
+    if (!name) {
+      formError.textContent = "Please enter the student name.";
+      formError.style.display = "block";
+      return;
+    }
+
+    let level = currentLevel;
+    if (!sameLevel) {
+      level = getSelectedLevel();
+      if (!level) {
+        formError.textContent = "Please select a level: Beginner, Advanced or Professional.";
+        formError.style.display = "block";
+        return;
+      }
+    }
+
+    const desiredCount = parseInt(questionCountSelect.value, 10) || 20;
+    const quiz = createQuiz(level, desiredCount);
+
+    if (!quiz.length) {
+      quizContainer.innerHTML =
+        "<p class='error'>No questions found for this level yet. The bank needs more items.</p>";
+      submitBtn.disabled = true;
+      return;
+    }
+
+    currentStudentName = name;
+    currentLevel = level;
+    currentQuiz = quiz;
+    attemptCount++;
+
+    // Update session info
+    infoName.textContent = currentStudentName;
+    infoLevel.textContent = currentLevel.toUpperCase();
+    infoAttempt.textContent = attemptCount.toString();
+    sessionInfo.style.display = "flex";
+
+    quizStatusHint.textContent = "Answer the questions and click “Submit Quiz” to view your result.";
+    resultContainer.innerHTML = "";
+    renderQuiz();
+
+    submitBtn.disabled = false;
+    retakeBtn.disabled = false;
+  }
+
+  /************************************************************
+   * Event Handlers
+   ************************************************************/
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    startNewQuiz(false);
+  });
+
+  submitBtn.addEventListener("click", function () {
+    evaluateQuiz();
+  });
+
+  retakeBtn.addEventListener("click", function () {
+    if (!currentLevel || !currentStudentName) {
+      formError.textContent = "Start a quiz first before requesting a new set.";
+      formError.style.display = "block";
+      return;
+    }
+    startNewQuiz(true);
+  });
+
+  clearBtn.addEventListener("click", function () {
+    nameInput.value = "";
+    levelInputs.forEach((el) => (el.checked = false));
+    questionCountSelect.value = "20";
+    currentQuiz = [];
+    currentLevel = null;
+    currentStudentName = "";
+    attemptCount = 0;
+    quizContainer.innerHTML = "<p class='muted'>Configure on the left and start a quiz.</p>";
+    submitBtn.disabled = true;
+    retakeBtn.disabled = true;
+    questionCountLabel.textContent = "No quiz loaded.";
+    quizStatusHint.textContent = "Configure on the left and click “Start Quiz” to begin.";
+    resultContainer.innerHTML = "";
+    sessionInfo.style.display = "none";
+    formError.style.display = "none";
+  });
+
+  // Initial hint state
+  quizContainer.innerHTML = "<p class='muted'>Configure on the left and start a quiz.</p>";
+</script>
+</body>
+</html>
